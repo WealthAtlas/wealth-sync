@@ -44,7 +44,8 @@ export function createState(prefix: string, changed: () => void) {
     changeMark: mark.get,
     /** An edit. On a device that is not linked it only moves the mark, for a setup that is uploading. */
     markChanged(): void {
-      mark.set(crypto.randomUUID());
+      // Not randomUUID: it is missing on a page over plain http, where every edit would then fail.
+      mark.set(crypto.getRandomValues(new Uint32Array(4)).join('-'));
       if (state.keyId.get() && !pending.get()) pending.set(new Date().toISOString());
     },
     /** This device and the cloud are the same, but for an edit that came after `since` was read. */

@@ -13,7 +13,7 @@ Used by [Wealth Atlas](https://github.com/WealthAtlas/wealth-atlas).
 ## Use the client
 
 ```sh
-pnpm add https://github.com/WealthAtlas/wealth-sync/releases/download/v1.0.0/wealth-sync-1.0.0.tgz
+pnpm add https://github.com/WealthAtlas/wealth-sync/releases/download/v1.0.1/wealth-sync-1.0.1.tgz
 ```
 
 ```ts

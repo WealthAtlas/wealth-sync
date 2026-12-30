@@ -1,6 +1,6 @@
 {
   "name": "wealth-sync",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Syncs a browser app's whole database as one encrypted blob",
   "repository": "github:WealthAtlas/wealth-sync",
   "type": "module",

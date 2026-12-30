@@ -235,6 +235,21 @@ describe('an edit stays marked as unsent when it comes', () => {
   });
 });
 
+describe('a page over plain http', () => {
+  it('can still save edits, though it has no randomUUID', () => {
+    const a = new Device().use();
+    vi.spyOn(crypto, 'randomUUID').mockImplementation(() => {
+      throw new TypeError('crypto.randomUUID is not a function');
+    });
+    a.edit('first');
+    const mark = storage.get('test.sync.changeMark');
+    a.edit('second');
+    vi.restoreAllMocks();
+    expect(mark).toBeDefined();
+    expect(storage.get('test.sync.changeMark')).not.toBe(mark);
+  });
+});
+
 describe('catching up', () => {
   it('sends an edit of an earlier visit, else takes what is new', async () => {
     const { a, b } = await twoDevices();
