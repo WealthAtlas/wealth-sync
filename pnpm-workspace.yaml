@@ -1,0 +1,8 @@
+packages:
+  - client
+  - backend
+
+# Lifecycle scripts of dependencies are blocked, except these.
+allowBuilds:
+  es5-ext: false
+  esbuild: true

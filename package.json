@@ -1,0 +1,14 @@
+{
+  "name": "wealth-sync-workspace",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.17.0",
+  "scripts": {
+    "check": "pnpm format:check && pnpm -r type-check && pnpm -r test && pnpm -r build",
+    "format": "prettier --write \"client/**/*.{ts,json}\"",
+    "format:check": "prettier --check \"client/**/*.{ts,json}\""
+  },
+  "devDependencies": {
+    "prettier": "^3.6.2"
+  }
+}

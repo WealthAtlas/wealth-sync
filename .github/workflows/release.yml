@@ -1,0 +1,33 @@
+name: Release the client
+
+# A tag v1.2.3 puts wealth-sync-1.2.3.tgz on a GitHub release, which the apps depend on by its address.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    uses: ./.github/workflows/ci.yml
+    permissions:
+      contents: read
+
+  release:
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: test "$GITHUB_REF_NAME" = "v$(node -p 'require("./client/package.json").version')"
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter wealth-sync build
+      - run: cd client && pnpm pack
+      - run: gh release create "$GITHUB_REF_NAME" client/wealth-sync-*.tgz --verify-tag --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}

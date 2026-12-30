@@ -1,0 +1,7 @@
+node_modules/
+dist/
+*.tgz
+.DS_Store
+# also in backend/.gitignore: the AWS account of who deploys
+.deploy-account
+.serverless/

@@ -1,0 +1,27 @@
+{
+  "name": "wealth-sync",
+  "version": "1.0.0",
+  "description": "Syncs a browser app's whole database as one encrypted blob",
+  "repository": "github:WealthAtlas/wealth-sync",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "type-check": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.12",
+    "typescript": "^5.4.5",
+    "vitest": "^4.1.12"
+  }
+}
