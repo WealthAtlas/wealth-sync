@@ -1,6 +1,6 @@
 # Wealth Sync: design
 
-Status: agreed 30 December 2026. Step 1 is built.
+Status: agreed 30 December 2026. All three steps are built; the try between the laptop and the phone is left.
 
 One sync client and one backend for `wealth-atlas` and `stock-baskets`. An app's whole database is one encrypted blob behind a
 version that the server counts. Why it works this way is in `../CLAUDE.md`. What Stock Baskets syncs, and when, is in its own repo (`docs/sync.md`).

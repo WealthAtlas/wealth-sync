@@ -8,7 +8,7 @@ blob, which the server can't read. When two devices have both changed, the user 
 | `client/` | The TypeScript client, without dependencies |
 | `backend/` | The storage: one AWS Lambda and one DynamoDB table. Its API, cost and how to deploy: `backend/README.md` |
 
-Used by [Wealth Atlas](https://github.com/WealthAtlas/wealth-atlas).
+Used by [Wealth Atlas](https://github.com/WealthAtlas/wealth-atlas) and [Stock Baskets](https://github.com/WealthAtlas/stock-baskets).
 
 ## Use the client
 
